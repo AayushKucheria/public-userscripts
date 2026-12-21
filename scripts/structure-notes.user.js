@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Structure Notes for Google Docs
 // @namespace    https://github.com/AayushKucheria/userscripts
-// @version      0.1.0
+// @version      0.1.1
 // @description  Turn pasted rough notes into a draft you can review and copy.
 // @match        https://docs.google.com/document/*
 // @noframes
@@ -90,6 +90,7 @@
   root.append(style, open, panel);
   const model = globalThis.LanguageModel;
   let controller;
+  let modelUnavailable = !model;
 
   const showStatus = (message) => { status.textContent = message; };
   const showDraft = (text, message) => {
@@ -101,17 +102,28 @@
   };
 
   function updateButtons() {
-    generate.disabled = !model || !!controller || !source.value.trim();
+    generate.disabled = modelUnavailable || !!controller || !source.value.trim();
     basic.disabled = !!controller || !source.value.trim();
     cancel.hidden = !controller;
     source.readOnly = !!controller;
   }
 
-  function openPanel() {
+  async function openPanel() {
     panel.hidden = false;
     open.hidden = true;
     open.setAttribute('aria-expanded', 'true');
     source.focus();
+    if (!model?.availability || controller) return;
+    try {
+      const availability = await model.availability(modelOptions);
+      modelUnavailable = availability === 'unavailable';
+      if (modelUnavailable && review.hidden && !controller) {
+        showStatus('Chrome’s on-device model is unavailable. Use Group by line.');
+      }
+      updateButtons();
+    } catch {
+      // Chrome can still try to start the model from the explicit AI button.
+    }
   }
 
   function closePanel() {

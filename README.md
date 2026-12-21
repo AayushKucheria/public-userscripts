@@ -6,7 +6,7 @@ Browser userscripts shared by Aayush Kucheria. Install [Violentmonkey](https://v
 
 | Script | What it does | Version |
 | --- | --- | --- |
-| [Install Structure Notes for Google Docs](https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/structure-notes.user.js) | Turns pasted notes into an editable draft with Chrome’s on-device model or basic line grouping. | 0.1.0 |
+| [Install Structure Notes for Google Docs](https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/structure-notes.user.js) | Turns pasted notes into an editable draft with Chrome’s on-device model or basic line grouping. | 0.1.1 |
 
 Confirm the install in Violentmonkey, then reload Google Docs. Open **Structure notes**, paste some notes, and choose **Structure with AI** or **Group by line**. Review and copy the draft to wherever you want to share it.
 
