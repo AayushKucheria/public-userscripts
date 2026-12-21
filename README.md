@@ -4,7 +4,13 @@ Browser userscripts shared by Aayush Kucheria. Install [Violentmonkey](https://v
 
 ## Install
 
-The first script will be listed here when it is published. Open its install link in a browser with Violentmonkey enabled, then confirm the installation.
+| Script | What it does | Version |
+| --- | --- | --- |
+| [Install Structure Notes for Google Docs](https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/structure-notes.user.js) | Turns pasted notes into an editable draft with Chrome’s on-device model or basic line grouping. | 0.1.0 |
+
+Confirm the install in Violentmonkey, then reload Google Docs. Open **Structure notes**, paste some notes, and choose **Structure with AI** or **Group by line**. Review and copy the draft to wherever you want to share it.
+
+Tested in desktop Chrome. The AI option depends on Chrome’s on-device model and may need a first-run download. Both modes run on your device and require no API key.
 
 With automatic updates enabled, Violentmonkey checks the published script at your configured interval. When the published `@version` is higher, it can install the new version. To check sooner, use the update control in the Violentmonkey dashboard. [Violentmonkey metadata reference](https://violentmonkey.github.io/api/metadata-block/#downloadurl)
 
