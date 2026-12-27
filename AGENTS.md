@@ -12,7 +12,7 @@ This repository (`AayushKucheria/public-userscripts`) holds working userscript f
 - User uses Zen (Firefox) with Violentmonkey, confirmed during the YouTube task. Use these choices unless the user specifies otherwise.
 - Read [browser authentication notes](docs/browser-auth.md) before authenticated browser work. Reuse the site's saved test session when available and verify it in a fresh context before asking the user to sign in again.
 - The user wants reusable local test-account sessions. YouTube's verified state is `.auth/youtube-test.json`, sourced from the dedicated `profiles/youtube-zen-test/` profile. Keep reuse scoped to the account and site authorized for the task.
-- For Chromium work on any site, use the shared real-Chrome test profile (`npm run chrome:test`, `profiles/chrome-test/`, live tests in `*.live-chrome.spec.cjs`); see the browser authentication notes.
+- For automated Chromium live tests, use the shared real-Chrome test profile (`npm run chrome:test`, `profiles/chrome-test/`, live tests in `*.live-chrome.spec.cjs`). For user-requested previews in everyday Chrome or Zen, use the separate Violentmonkey connection for that browser. See [the preview procedure](docs/browser-auth.md#preview-with-violentmonkey).
 - Request user involvement for expired sessions, account creation, MFA, or other interactive sign-in checks. Never request passwords in chat or export the user's everyday browser profile by default.
 
 ## Behave like a person, not a bot

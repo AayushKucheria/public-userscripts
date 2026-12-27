@@ -1,5 +1,17 @@
 # Reusing browser test sessions
 
+## Preview with Violentmonkey
+
+The owner's everyday Zen and everyday Google Chrome both returned their script lists over separate read-only Violentmonkey MCP connections. The Chrome verification used the regular Chrome launch, without the `--user-data-dir` for the shared test profile. The checks verified pairing and script listing. Script writes, toggles, and tab reloads still need an end-to-end check.
+
+1. Use the browser requested for the task. Default to Zen for the owner's scripts and use Chrome when the intended user runs Chrome. Use Playwright fixtures for regression tests and the dedicated profiles below for authenticated automation.
+2. To preview in the owner's everyday browser, start a local Violentmonkey MCP server for that browser on its own loopback port and open its pairing page in that browser. On macOS, launch regular Chrome with `/Applications/Google Chrome.app` and no custom user-data directory. Keep the two connections and any pairing files separate. Request approval only when the connection requires it. Tab access is separate and is needed for agent-controlled reloads and tab inspection. Keep connection URLs, tokens, and pairing files out of the repo and logs.
+3. Use a write-enabled connection for the named preview. Read the installed script identity and enabled state, then load the working file from `sites/` as a distinct development copy with automatic updates disabled. Preserve the stable copy, disable it before enabling the development copy, and verify only one is enabled. Reload the granted target tab and check the requested behavior. Use a separate profile if the script changes saved site data in a way that could affect the stable copy.
+4. When previewing is finished, disable the development copy and restore the stable copy to its original state. Do the same if switching fails partway through. Reload the target tab if it was granted. Report any behavior that could only be checked in fixtures.
+5. On a release request, follow [the release steps](../README.md#publish-a-release). For a first release, help migrate the existing local install in the named browser to the stable public URL. Verify the metadata, preserve the existing script identity and settings where possible, and verify only one copy is enabled. Keep the public release URL stable for subsequent updates.
+
+Violentmonkey 2.50.0 worked for the read-only check. Remembered approval across server restarts requires 2.50.4 or newer and a private pairing file. The stable version can pair again when needed. [Violentmonkey MCP tools and pairing](https://github.com/violentmonkey/mcp#tools)
+
 ## Real Chrome test profile (all sites, set up 2026-11-19)
 
 One dedicated Chrome profile, `profiles/chrome-test/` (git-ignored, mode `700`), holds the user's test logins for any site. Real Chrome is used because sites (OpenAI, Google) often reject logins in Playwright-launched browsers; the user signs in by hand once, and automation attaches afterwards over a DevTools port bound to `127.0.0.1`.

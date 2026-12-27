@@ -16,6 +16,8 @@ Tested in desktop Chrome. The AI option depends on Chrome’s on-device model an
 
 With automatic updates enabled, Violentmonkey checks the published script at your configured interval. When the published `@version` is higher, it can install the new version. To check sooner, use the update control in the Violentmonkey dashboard. [Violentmonkey metadata reference](https://violentmonkey.github.io/api/metadata-block/#downloadurl)
 
+If you already run a manually installed copy, migrate it when its public install link appears above. Use the existing script identity (`@name` and `@namespace`) to update it in place where possible. Check that the installed copy points to the public URL and that only one copy is enabled.
+
 ## Development scripts
 
 The working scripts, specs, and tests are under `sites/`. The versions listed here describe the working copies. For everyday use, install from the links above.
@@ -53,9 +55,11 @@ On macOS, automated Firefox gets its own app-data directory at `profiles/firefox
 
 To build a new script, describe the site and the behavior you want to a coding agent in this repository. It follows `AGENTS.md`.
 
+For a live preview, name the script and browser. The agent can use a separate development copy in your authorized Violentmonkey session, check it on the target tab, and restore the stable copy when the preview ends. [Browser preview procedure](docs/browser-auth.md#preview-with-violentmonkey)
+
 ## Publish a release
 
-Edit and test the working copy under `sites/`. For a local Violentmonkey test, use a separate browser profile so it has its own installed copies and settings.
+Edit and test the working copy under `sites/`. Use a separate test profile for changes that migrate or reset saved site data, or for automated live tests that need a dedicated account.
 
 When a version is ready to share, copy the reviewed file to `scripts/<name>.user.js` and update its entry in the Install table. Use the same raw URL for installation and for both metadata fields:
 
