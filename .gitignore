@@ -1,0 +1,15 @@
+node_modules/
+test-results/
+playwright-report/
+.auth/
+profiles/
+.DS_Store
+
+# Local account exports
+sites/twitter/x-follows-roster-*.json
+sites/twitter/x-lists-mapping.json
+.env
+.env.*
+
+# Local broadcast capture used by the cricket fixture tests
+sites/cricket/ad-mute/tests/fixtures/broadcast.webm

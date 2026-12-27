@@ -1,0 +1,27 @@
+# YouTube scripts
+
+Five independent scripts; install any combination. All match `https://www.youtube.com/*`, start at `document-start`, and follow YouTube's in-page navigation with a MutationObserver.
+
+| Script | File | Touches | Requests |
+| --- | --- | --- | --- |
+| [Watch Later Home Feed](watch-later/SPEC.md) | `watch-later/watch-later.user.js` | Home page, channel and playlist headers, Playlists tab cards | First home visit of the day: re-sort Watch Later, one Watch Later page, one Home Mix source. Otherwise only on click. |
+| [Subscription Sections](subscription-sections/SPEC.md) | `subscription-sections/subscription-sections.user.js` | Recent uploads in horizontal sections and a three-column Everything else grid | Fetches one batch on demand. Saving or confirming unsubscribe acts on one item. Dismissal is local. |
+| [Clean Watch Page](clean-watch/SPEC.md) | `clean-watch/clean-watch.user.js` | Watch page | None |
+| [Hide Shorts](hide-shorts/SPEC.md) | `hide-shorts/hide-shorts.user.js` | Everywhere Shorts appear | None |
+| [Sidebar](sidebar/SPEC.md) | `sidebar/sidebar.user.js` | Collapsed left sidebar | None |
+
+Watch Later, Subscription Sections, and Sidebar use `@inject-into page` because they read YouTube's own element data.
+
+## Live testing
+
+Live checks use a separate Google test account, never the user's own. Its session is saved in `.auth/youtube-test.json`; see [browser auth notes](../../docs/browser-auth.md). The "Video previews" setting lives in a cookie, so fresh test contexts start with previews on; switch it off at `/account_playback` first when a check depends on it.
+
+## Behavior notes worth knowing
+
+- **My Collection:** the hover ✕ removes a Watch Later video or dismisses a single Home Mix video. Home Mix dismissals stay local to the browser and can be undone from the collection.
+- **Subscription Sections:** a three-dot menu is available on every card. Channel actions appear when YouTube provides an identifiable channel.
+- **Clearing videos:** use **Clear section** on a named row or **Clear page** in Everything else. Undo restores the latest batch.
+- **Watch Later in Subscriptions:** saving clears the card from the feed. Subscription Sections also hides Watch Later videos already loaded by My Collection.
+- **Hover preview vs. card buttons:** YouTube mounts its hover preview player outside the card. On search it paints over anything inside the card. With previews off this doesn't apply.
+- **YouTube's own hover buttons** (Watch Later, Add to queue) are created on first hover, so CSS can't make them permanent.
+- **Fullscreen:** YouTube puts `ytp-fullscreen-grid-peeking` on the player itself. Never hide that class.

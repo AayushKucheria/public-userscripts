@@ -1,0 +1,64 @@
+// Run after installing jsdom, or set JSDOM_PATH to its installed directory.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const { JSDOM } = require(process.env.JSDOM_PATH || 'jsdom');
+const script = fs.readFileSync(require('node:path').join(__dirname, '../userscript.js'), 'utf8');
+const tick = () => new Promise(r => setTimeout(r, 30));
+(async () => {
+  const dom = new JSDOM('<!doctype html><head></head><body></body>', {url:'https://x.com/home', runScripts:'outside-only', pretendToBeVisual:true});
+  const w = dom.window;
+  w.document.cookie = 'twid=u%3D123';
+  let sent = 0;
+  w.IntersectionObserver = class {observe(el){this.callback([{isIntersecting:true,target:el}]);}unobserve(){}disconnect(){}constructor(callback){this.callback=callback;}};
+  w.XMLHttpRequest.prototype.open = function(method,url){this.testURL=url;};
+  w.XMLHttpRequest.prototype.send = function(){sent++;};
+  let fetchCalls = 0;
+  let fetchPayload = {};
+  w.fetch = async () => { fetchCalls++; return new Response(JSON.stringify(fetchPayload), {status:200,headers:{'content-type':'application/json'}}); };
+  w.eval(script);
+  w.document.querySelector('.xp-btn').click();
+  await tick();
+  assert.equal(sent, 0, 'Opening Places must not send timeline requests');
+  assert.equal(fetchCalls, 0, 'Opening Places must not issue fetch requests');
+  const drawer = w.document.querySelector('.xp-drawer');
+  assert.equal(drawer.open, false, 'Drawer must start collapsed');
+  assert(w.document.querySelector('.xp-head').contains(drawer), 'Drawer must be a compact control in the right side of the header');
+  assert.deepEqual([...w.document.querySelectorAll('.xp-wild .xp-bh b')].map(e=>e.textContent), ['Following','For you'], 'Wilderness must contain both native feeds');
+  assert([...w.document.querySelectorAll('.xp-tname')].some(e=>e.textContent==='Wilderness'));
+  assert(w.document.querySelector('.xp-box[data-id]').style.getPropertyValue('--xp-accent'), 'List cards must have a color rail');
+  // One normally issued X request must populate its feed, without issuing another request.
+  function capture(op, variables, id, text){
+    const xhr = new w.XMLHttpRequest();
+    xhr.open('GET','https://x.com/i/api/graphql/example/'+op+'?variables='+encodeURIComponent(JSON.stringify(variables)));
+    const tweet = {__typename:'Tweet',rest_id:id,legacy:{full_text:text,created_at:'2026-10-09',favorite_count:0},core:{user_results:{result:{core:{screen_name:'example',name:'Example'}}}}};
+    Object.defineProperties(xhr,{status:{value:200},responseText:{value:JSON.stringify({data:{tweet}})}});
+    xhr.dispatchEvent(new w.Event('load'));
+  }
+  capture('HomeTimeline',{},'1','For you captured');
+  capture('HomeLatestTimeline',{},'2','Following captured');
+  capture('ListLatestTweetsTimeline',{listId:'1501587318347546629'},'3','List captured');
+  await tick();
+  const native = [...w.document.querySelectorAll('.xp-wild')];
+  assert(native[0].textContent.includes('Following captured'));
+  assert(!native[0].textContent.includes('For you captured'));
+  assert(native[1].textContent.includes('For you captured'));
+  assert(w.document.querySelector('[data-id="1501587318347546629"]').textContent.includes('List captured'));
+  assert.equal(sent,0,'Capturing responses must not replay requests');
+  const saved = JSON.parse(w.localStorage.getItem('xplaces.snapshots.v2'));
+  assert.equal(saved['123']['for-you'].tweets[0].id,'1');
+  assert.equal(saved['123'].following.tweets[0].id,'2');
+  fetchPayload = {tweet:{__typename:'Tweet',rest_id:'4',legacy:{full_text:'Fetch capture',created_at:'2026-10-09'},core:{user_results:{result:{core:{screen_name:'example',name:'Example'}}}}}};
+  const response = await w.fetch('https://x.com/i/api/graphql/example/HomeTimeline?variables=%7B%7D');
+  assert.equal((await response.json()).tweet.rest_id,'4','Capture must preserve the response for X');
+  await tick();
+  assert.equal(fetchCalls,1,'Capture must not send any request beyond the native fetch');
+  assert(native[1].textContent.includes('Fetch capture'));
+  native[1].querySelector('[data-action="clear"]').click();
+  assert.equal(fetchCalls,1,'Clearing must not load a timeline');
+  drawer.open = true;
+  w.document.querySelector('.xp-btn').click();
+  w.document.querySelector('.xp-btn').click();
+  assert.equal(w.document.querySelector('.xp-drawer').open,false,'Drawer starts collapsed when Places is reopened');
+  dom.window.close();
+  console.log('PASS: compact collapsed drawer, color rails, separate Wilderness feeds, passive X response capture, zero timeline replay');
+})().catch(e=>{console.error(e);process.exit(1)});
