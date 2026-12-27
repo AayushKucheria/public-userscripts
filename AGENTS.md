@@ -4,7 +4,7 @@ This repository (`AayushKucheria/public-userscripts`) holds working userscript f
 
 ## Layout
 
-- One script per folder: `sites/<website>/<script>/` holds `<script>.user.js`, `SPEC.md` (behavior, decisions, live evidence), an optional `PLAN.md`, and `tests/*.spec.cjs`. `sites/<website>/README.md` indexes a site's scripts. `sites/twitter/` predates this layout and keeps its single-script structure.
+- One script per folder: `sites/<website>/<script>/` holds the `.user.js` file, `SPEC.md` (behavior, decisions, live evidence), an optional `PLAN.md`, and `tests/*.spec.cjs`. `sites/<website>/README.md` indexes a site's scripts. X Places predates this layout and remains at `sites/twitter/userscript.js`.
 - New scripts use `@namespace https://github.com/AayushKucheria/userscripts` (X Places keeps its original `aayush.world`, so Violentmonkey still treats updates as the same script).
 
 ## Saved browser preferences and authentication

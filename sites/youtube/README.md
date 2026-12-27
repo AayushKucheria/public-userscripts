@@ -1,6 +1,6 @@
 # YouTube scripts
 
-Five independent scripts; install any combination. All match `https://www.youtube.com/*`, start at `document-start`, and follow YouTube's in-page navigation with a MutationObserver.
+Independent scripts for YouTube. The first five start at `document-start`; Body Swap starts after the page loads. See each specification for which parts of the site it changes.
 
 | Script | Install | Touches | Requests |
 | --- | --- | --- | --- |
@@ -9,6 +9,7 @@ Five independent scripts; install any combination. All match `https://www.youtub
 | [Clean Watch Page](clean-watch/SPEC.md) | [0.2.2](https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/clean-watch.user.js) | Watch page | None |
 | [Hide Shorts](hide-shorts/SPEC.md) | [0.1.1](https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/hide-shorts.user.js) | Everywhere Shorts appear | None |
 | [Sidebar](sidebar/SPEC.md) | [0.1.1](https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/sidebar.user.js) | Collapsed left sidebar | None |
+| [YouTube Body Swap](body-swap/SPEC.md) | [0.2.0](https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/youtube-body-swap.user.js) | Home feed | One search on a persona or topic click. |
 
 Watch Later, Subscription Sections, and Sidebar use `@inject-into page` because they read YouTube's own element data.
 
