@@ -124,3 +124,9 @@ When a version is ready to share, copy the reviewed file to `scripts/<name>.user
 ```
 
 Keep the public filename, `@name`, and `@namespace` stable. For updates, bump `@version` above the version already published. Review the release diff before merging it, then check the raw link serves the expected version. Changes under `sites/` alone do not reach installed copies.
+
+## Adapt a script
+
+Use the [integration guide](INTEGRATE.md) for entry points, dependencies, and test coverage. The project code is available under the [MIT License](LICENSE).
+
+For an agent-assisted setup, try “Read INTEGRATE.md and help me adapt this project to my setup. Ask what I want to run and inspect my environment before proposing changes.”

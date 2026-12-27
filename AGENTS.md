@@ -65,3 +65,16 @@ Edit working versions under `sites/`. Change the corresponding file in `scripts/
 - Visible browser: `npm run test:browser -- --headed --project=firefox`.
 
 Add new unit test suites to `test:unit` as sites are added. Keep dependencies locked in `package-lock.json`.
+
+## Reuse status
+
+Stealable, last reviewed 2026-12-27 for the public catalogue and browser workflow through `d55169e`.
+
+| Dimension | Status | Evidence |
+| --- | --- | --- |
+| Adoption docs | Current | Website-grouped [install links](README.md#install), [integration guide](INTEGRATE.md), and [browser preview procedure](docs/browser-auth.md#preview-with-violentmonkey). |
+| Current-file privacy | Release files and docs reviewed | Redacted secret scan. Browser backups, recorded cricket footage, and signed-in test sessions are local. |
+| History privacy | Public refs scanned | Gitleaks found no matches in the public checkout’s available history. The old private checkout and hosted artifacts were outside this review. |
+| Setup verification | Tested with stated limits | Clean install, unit tests and four new Firefox fixtures passed. Full Firefox suite had 72 passes with the local cricket fixture. Live Hacker News canvas and the 12 Zen migrations were verified separately. |
+| License | MIT | [LICENSE](LICENSE). Third-party dependencies and content retain their terms. |
+| Demo | Fixture screenshots | Existing Hide Shorts captures in `docs/demos/`. |
