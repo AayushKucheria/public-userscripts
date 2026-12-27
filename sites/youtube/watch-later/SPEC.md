@@ -1,6 +1,6 @@
 # Watch Later home feed
 
-Status: v0.7.0 ("My Collection") implemented in `watch-later.user.js`; verified in Playwright Firefox (fixtures + live test account). Violentmonkey install not yet verified.
+Status: v0.8.1. See the dated verification notes below.
 
 ## Test account session
 
@@ -121,3 +121,9 @@ User asked for a uniform pick across the whole list instead of the newest ~100. 
 - Dismissals are stored locally by video ID under the script’s existing account key. They apply across Home Mix sources and future batches. A Watch Later copy can still appear. The latest dismissal has an Undo button until another dismissal, a new daily batch, or a reload. Dismissing and undoing make no YouTube requests.
 - **Firefox fixtures:** verified dismissal from channels and owned playlists, keyboard Undo, reload and next-day persistence, Show more, source retention, and Watch Later copies. Inspected hover controls and Undo in rendered Firefox fixtures. All 28 YouTube tests passed via `npm run test:firefox -- sites/youtube`.
 - **Live:** the saved Firefox test session reached YouTube’s consent screen and reported signed out after consent. Signed-in dismissal and installation through Violentmonkey remain unverified.
+
+## 2026-12-27, v0.8.1
+
+First [public install](https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/watch-later.user.js) through GitHub. Added the stable update URL and bumped the version for existing manual installs.
+
+Firefox fixtures passed for My Collection, Home Mix and playlist actions. Signed-in YouTube and Violentmonkey installation were not rechecked for this release.

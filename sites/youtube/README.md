@@ -2,13 +2,13 @@
 
 Five independent scripts; install any combination. All match `https://www.youtube.com/*`, start at `document-start`, and follow YouTube's in-page navigation with a MutationObserver.
 
-| Script | File | Touches | Requests |
+| Script | Install | Touches | Requests |
 | --- | --- | --- | --- |
-| [Watch Later Home Feed](watch-later/SPEC.md) | `watch-later/watch-later.user.js` | Home page, channel and playlist headers, Playlists tab cards | First home visit of the day: re-sort Watch Later, one Watch Later page, one Home Mix source. Otherwise only on click. |
-| [Subscription Sections](subscription-sections/SPEC.md) | `subscription-sections/subscription-sections.user.js` | Recent uploads in horizontal sections and a three-column Everything else grid | Fetches one batch on demand. Saving or confirming unsubscribe acts on one item. Dismissal is local. |
-| [Clean Watch Page](clean-watch/SPEC.md) | `clean-watch/clean-watch.user.js` | Watch page | None |
-| [Hide Shorts](hide-shorts/SPEC.md) | `hide-shorts/hide-shorts.user.js` | Everywhere Shorts appear | None |
-| [Sidebar](sidebar/SPEC.md) | `sidebar/sidebar.user.js` | Collapsed left sidebar | None |
+| [Watch Later Home Feed](watch-later/SPEC.md) | [0.8.1](https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/watch-later.user.js) | Home page, channel and playlist headers, Playlists tab cards | First home visit of the day: re-sort Watch Later, one Watch Later page, one Home Mix source. Otherwise only on click. |
+| [Subscription Sections](subscription-sections/SPEC.md) | [0.6.1](https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/subscription-sections.user.js) | Recent uploads in horizontal sections and a three-column Everything else grid | Fetches one batch on demand. Saving or confirming unsubscribe acts on one item. Dismissal is local. |
+| [Clean Watch Page](clean-watch/SPEC.md) | [0.2.2](https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/clean-watch.user.js) | Watch page | None |
+| [Hide Shorts](hide-shorts/SPEC.md) | [0.1.1](https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/hide-shorts.user.js) | Everywhere Shorts appear | None |
+| [Sidebar](sidebar/SPEC.md) | [0.1.1](https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/sidebar.user.js) | Collapsed left sidebar | None |
 
 Watch Later, Subscription Sections, and Sidebar use `@inject-into page` because they read YouTube's own element data.
 

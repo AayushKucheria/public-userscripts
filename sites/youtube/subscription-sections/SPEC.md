@@ -59,3 +59,9 @@
 - Initial cards come from the feed data or rendered cards YouTube has already loaded. **Load older videos** sends one read-only browse request using a continuation supplied by YouTube. The button appears when there is a continuation available. There is no script-driven prefetch, polling, or automatic retry.
 - Firefox fixtures verify document-start mounting, SPA navigation, both card data shapes and the rendered fallback, deduplication, section edits and persistence, title filtering, the original feed switch, and one request per paging click including manual retry. Reviewed the rendered feed and editor in Firefox.
 - The live Subscriptions route preserved YouTube's signed-out view. The dedicated test session was signed out after consent, so signed-in feed data, live paging, and Violentmonkey installation are unverified.
+
+## 2026-12-27, v0.6.1
+
+First [public install](https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/subscription-sections.user.js) through GitHub. Added the stable update URL and bumped the version for existing manual installs.
+
+Firefox fixtures passed for section management, paging and video actions. Signed-in YouTube and Violentmonkey installation were not rechecked for this release.

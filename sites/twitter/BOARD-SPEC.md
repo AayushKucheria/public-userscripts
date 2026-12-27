@@ -46,3 +46,9 @@ Update `tests/userscript.cjs` (it already expects passive capture + zero replay)
 ## Acceptance check (live)
 
 Use Playwright in the user's selected browser to open the board and confirm it originates no timeline requests. X may independently request timelines; compare request initiators and action timing. Click Fetch on one list and confirm X's native client loads `ListLatestTweetsTimeline`, the board fills, and X's UI stays hidden. A transaction header alone does not prove request provenance. Live-site and userscript-manager verification remain outstanding; the automated browser suite currently uses a controlled fixture.
+
+## 2026-12-27, v0.7.1
+
+First [public install](https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/x-places.user.js) through GitHub. Added the stable update URL and bumped the version for existing manual installs.
+
+The X Places unit checks and Firefox fixture passed. The live X routing and Violentmonkey installation remain unverified.

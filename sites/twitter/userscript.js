@@ -1,12 +1,14 @@
 // ==UserScript==
 // @name         X Places
 // @namespace    aayush.world
-// @version      0.7
+// @version      0.7.1
 // @description  A board of places with a compact drawer and Following / For you in Wilderness. Manual native list loading and account-scoped snapshots; no API replay.
 // @match        https://x.com/*
 // @match        https://twitter.com/*
 // @grant        unsafeWindow
 // @run-at       document-start
+// @updateURL    https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/x-places.user.js
+// @downloadURL  https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/x-places.user.js
 // ==/UserScript==
 
 (function () {

@@ -1,12 +1,14 @@
 // ==UserScript==
 // @name         YouTube Clean Watch Page
 // @namespace    https://github.com/AayushKucheria/userscripts
-// @version      0.2.1
+// @version      0.2.2
 // @description  Removes recommendations, Join, merch/ticket shelves and end-of-video suggestions from the watch page; comments stay hidden until you ask for them.
 // @match        https://www.youtube.com/*
 // @run-at       document-start
 // @grant        none
 // @noframes
+// @updateURL    https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/clean-watch.user.js
+// @downloadURL  https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/clean-watch.user.js
 // ==/UserScript==
 
 (() => {

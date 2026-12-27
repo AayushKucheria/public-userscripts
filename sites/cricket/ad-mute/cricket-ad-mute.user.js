@@ -1,13 +1,15 @@
 // ==UserScript==
 // @name         Cricket Ad Mute
 // @namespace    https://github.com/AayushKucheria/userscripts
-// @version      0.1.0
+// @version      0.1.1
 // @description  Mutes a live stream while the TV channel's logo is off screen (ad breaks) and unmutes when it comes back. Works on any site; only acts on a large playing video.
 // @match        *://*/*
 // @run-at       document-idle
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @grant        GM_registerMenuCommand
+// @updateURL    https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/cricket-ad-mute.user.js
+// @downloadURL  https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/cricket-ad-mute.user.js
 // ==/UserScript==
 
 (() => {

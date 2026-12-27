@@ -7,8 +7,21 @@ Browser userscripts shared by Aayush Kucheria. Install [Violentmonkey](https://v
 | Script | What it does | Version |
 | --- | --- | --- |
 | [Install Structure Notes for Google Docs](https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/structure-notes.user.js) | Turns pasted notes into an editable draft for a purpose you describe, using Chrome’s on-device model. | 0.2.0 |
+| [Install Watch Later Home Feed](https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/watch-later.user.js) | Your Watch Later queue and Home Mix on YouTube Home. | 0.8.1 |
+| [Install Subscription Sections](https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/subscription-sections.user.js) | Browse and organize recent YouTube uploads in custom sections. | 0.6.1 |
+| [Install Clean Watch Page](https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/clean-watch.user.js) | Hide YouTube recommendations and promotions. Show comments on demand. | 0.2.2 |
+| [Install Hide Shorts](https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/hide-shorts.user.js) | Hide Shorts across YouTube. | 0.1.1 |
+| [Install YouTube Sidebar](https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/sidebar.user.js) | Keep Home, Subscriptions and Playlists in the collapsed YouTube sidebar. | 0.1.1 |
+| [Install Save to Charaiveti](https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/save-to-charaiveti.user.js) | Send the current page and selected text to the configured Charaiveti backend when you click Save. | 0.1.1 |
+| [Install Side Threads for ChatGPT](https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/ev-chatgpt.user.js) | Ask follow-up questions about a selected passage and pin replies. | 0.2.2 |
+| [Install Cricket Ad Mute](https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/cricket-ad-mute.user.js) | Mute large playing videos when the learned channel logo disappears. Can be turned off per site. | 0.1.1 |
+| [Install X Places](https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/x-places.user.js) | Browse X lists on a board with manual, click-only loading. | 0.7.1 |
 
-Confirm the install in Violentmonkey, then reload Google Docs. Open **Structure notes**, paste your notes, and describe what you want to make in your own words or start with an editable example. Choose **Structure with AI**, then review and copy the draft. **Group by line** is available for sorting pre-labeled notes without the model.
+Confirm the install in Violentmonkey and reload the target page.
+
+### Structure Notes in Chrome
+
+Open **Structure notes**, paste your notes, and describe what you want to make in your own words or start with an editable example. Choose **Structure with AI**, then review and copy the draft. **Group by line** is available for sorting pre-labeled notes without the model.
 
 If the panel is missing, open `chrome://extensions`, choose **Details** for Violentmonkey, and enable **Allow User Scripts**. Then reload Google Docs. [Chrome extension documentation](https://developer.chrome.com/docs/extensions/reference/api/userScripts/#chrome_versions_138_and_newer_allow_user_scripts_toggle)
 
@@ -18,22 +31,24 @@ With automatic updates enabled, Violentmonkey checks the published script at you
 
 If you already run a manually installed copy, migrate it when its public install link appears above. Use the existing script identity (`@name` and `@namespace`) to update it in place where possible. Check that the installed copy points to the public URL and that only one copy is enabled.
 
+Save to Charaiveti expects an account on the configured service at `tasks.aayush.world`. It sends the page URL and any selected text only when you use its save button. See the [integration notes](INTEGRATE.md) for using a different backend.
+
 ## Development scripts
 
 The working scripts, specs, and tests are under `sites/`. The versions listed here describe the working copies. For everyday use, install from the links above.
 
 | Site | Script | What it does | Version |
 | --- | --- | --- | --- |
-| YouTube | [Watch Later Home Feed](sites/youtube/watch-later/) | Replaces the home page with **My Collection**. Use the hover ✕ to remove a Watch Later video or dismiss an individual Home Mix video. Includes "+ Home Mix", Delete and Remove from library on the Playlists tab. | 0.8.0 |
-| YouTube | [Subscription Sections](sites/youtube/subscription-sections/) | Browse recent uploads in custom sections and a three-column grid. Clear a section or page, hide known Watch Later videos, or unsubscribe from a video’s menu. | 0.6.0 |
-| YouTube | [Clean Watch Page](sites/youtube/clean-watch/) | Hides recommendations, Join, merch shelves and end-screen suggestions; comments stay hidden until you click "Show comments". | 0.2.1 |
-| YouTube | [Hide Shorts](sites/youtube/hide-shorts/) | Hides Shorts everywhere (sidebar, shelves, search, channel tab). | 0.1.0 |
-| YouTube | [Sidebar](sites/youtube/sidebar/) | Collapsed sidebar becomes Home, Subscriptions, Playlists, with no hover pop-outs. | 0.1.0 |
-| Any site | [Save to Charaiveti](sites/charaiveti/save-button/) | A small floating button that saves the page (and selected text) to Charaiveti's Inbox or Opportunities. | 0.1.0 |
+| YouTube | [Watch Later Home Feed](sites/youtube/watch-later/) | Replaces the home page with **My Collection**. Use the hover ✕ to remove a Watch Later video or dismiss an individual Home Mix video. Includes "+ Home Mix", Delete and Remove from library on the Playlists tab. | 0.8.1 |
+| YouTube | [Subscription Sections](sites/youtube/subscription-sections/) | Browse recent uploads in custom sections and a three-column grid. Clear a section or page, hide known Watch Later videos, or unsubscribe from a video’s menu. | 0.6.1 |
+| YouTube | [Clean Watch Page](sites/youtube/clean-watch/) | Hides recommendations, Join, merch shelves and end-screen suggestions; comments stay hidden until you click "Show comments". | 0.2.2 |
+| YouTube | [Hide Shorts](sites/youtube/hide-shorts/) | Hides Shorts everywhere (sidebar, shelves, search, channel tab). | 0.1.1 |
+| YouTube | [Sidebar](sites/youtube/sidebar/) | Collapsed sidebar becomes Home, Subscriptions, Playlists, with no hover pop-outs. | 0.1.1 |
+| Any site | [Save to Charaiveti](sites/charaiveti/save-button/) | A small floating button that saves the page (and selected text) to Charaiveti's Inbox or Opportunities. | 0.1.1 |
 | Google Docs | [Structure Notes](sites/google-docs/structure-notes/) | Turns pasted notes into an editable draft for a purpose you describe, using Chrome’s on-device model. | 0.2.0 |
-| ChatGPT | [Side Threads](sites/chatgpt/ev-chatgpt/) | Highlight a passage in a reply to ask about it in a side-panel chat; pin messages and jump back. Works logged in and out (Chrome verified live). | 0.2.1 |
-| Cricket | [Cricket Ad Mute](sites/cricket/ad-mute/) | Mutes detected ad breaks during a live stream. | 0.1.0 |
-| X / Twitter | [X Places](sites/twitter/) | A board of lists ("places") with manual, click-only loading. | 0.7 |
+| ChatGPT | [Side Threads](sites/chatgpt/ev-chatgpt/) | Highlight a passage in a reply to ask about it in a side-panel chat; pin messages and jump back. Works logged in and out (Chrome verified live). | 0.2.2 |
+| Cricket | [Cricket Ad Mute](sites/cricket/ad-mute/) | Mutes detected ad breaks during a live stream. | 0.1.1 |
+| X / Twitter | [X Places](sites/twitter/) | A board of lists ("places") with manual, click-only loading. | 0.7.1 |
 
 Each script's folder has a `SPEC.md` with what it does, decisions taken, and what was verified live. [`sites/youtube/README.md`](sites/youtube/README.md) is the YouTube overview.
 

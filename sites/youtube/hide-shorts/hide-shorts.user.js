@@ -1,12 +1,14 @@
 // ==UserScript==
 // @name         YouTube Hide Shorts
 // @namespace    https://github.com/AayushKucheria/userscripts
-// @version      0.1.0
+// @version      0.1.1
 // @description  Hides YouTube Shorts everywhere: sidebar entry, home/subscriptions shelves, search results, channel tab, and history.
 // @match        https://www.youtube.com/*
 // @run-at       document-start
 // @grant        none
 // @noframes
+// @updateURL    https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/hide-shorts.user.js
+// @downloadURL  https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/hide-shorts.user.js
 // ==/UserScript==
 
 (() => {

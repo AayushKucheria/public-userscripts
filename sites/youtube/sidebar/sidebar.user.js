@@ -1,13 +1,15 @@
 // ==UserScript==
 // @name         YouTube Sidebar
 // @namespace    https://github.com/AayushKucheria/userscripts
-// @version      0.1.0
+// @version      0.1.1
 // @description  Collapsed sidebar: Home, Subscriptions, Playlists. Replaces "You" with Playlists and removes the hover pop-out menus.
 // @match        https://www.youtube.com/*
 // @run-at       document-start
 // @inject-into  page
 // @grant        none
 // @noframes
+// @updateURL    https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/sidebar.user.js
+// @downloadURL  https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/sidebar.user.js
 // ==/UserScript==
 
 (() => {

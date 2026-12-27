@@ -1,11 +1,13 @@
 // ==UserScript==
 // @name         ChatGPT Side Threads
 // @namespace    aayush.world
-// @version      0.2.1
+// @version      0.2.2
 // @description  Highlight text in a ChatGPT reply to open a side thread (a real ChatGPT chat) in a panel; pin messages and jump back to them.
 // @match        https://chatgpt.com/*
 // @grant        none
 // @run-at       document-idle
+// @updateURL    https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/ev-chatgpt.user.js
+// @downloadURL  https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/ev-chatgpt.user.js
 // ==/UserScript==
 
 (function () {

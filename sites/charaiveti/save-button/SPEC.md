@@ -1,6 +1,6 @@
 # Save to Charaiveti
 
-Status: v0.1.0, 2026-10-22. Fixture tests pass in Playwright Chromium and Firefox; renders verified on live GitHub (dark), Greenhouse, Ashby and LinkedIn with GM calls stubbed. **Not yet verified through Violentmonkey or against the real API with a signed-in session** (see below).
+Status: v0.1.1. See the dated verification notes below.
 
 A small floating button on every site sends the current page to Charaiveti (`https://tasks.aayush.world`, one `ORIGIN` constant), either to Inbox or to Opportunities (jobs, fellowships, grants; the server then reads them).
 
@@ -42,3 +42,9 @@ Traffic: one request (two for Opportunities) per click, nothing in the backgroun
 **Not verified:** Violentmonkey install, grants and `@connect`; whether Violentmonkey's `GM_xmlhttpRequest` sends the `SameSite=Lax` `charaiveti_session` cookie in Zen and in Chrome; real captures appearing in `/inbox` and `/opportunities` ("Reading details"); no duplicates on a real retry. If the cookie isn't sent in a browser, every click opens the sign-in tab even when signed in. Nothing is lost in that case, but it means switching that browser to the fallback flow.
 
 On GitHub the default position overlaps the page's top-right header icon; drag it once and the position sticks for that site.
+
+## 2026-12-27, v0.1.1
+
+First [public install](https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/save-to-charaiveti.user.js) through GitHub. Added the stable update URL and bumped the version for existing manual installs.
+
+Firefox fixtures passed with the backend and userscript APIs stubbed. Signed-in capture against the configured backend and Violentmonkey installation remain unverified.

@@ -1,13 +1,15 @@
 // ==UserScript==
 // @name         YouTube Watch Later Home Feed
 // @namespace    https://github.com/AayushKucheria/userscripts
-// @version      0.8.0
+// @version      0.8.1
 // @description  "My Collection" home page: a daily batch from Watch Later plus your Home Mix channels and playlists, with individual video dismissal.
 // @match        https://www.youtube.com/*
 // @run-at       document-start
 // @inject-into  page
 // @grant        none
 // @noframes
+// @updateURL    https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/watch-later.user.js
+// @downloadURL  https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/watch-later.user.js
 // ==/UserScript==
 
 (() => {

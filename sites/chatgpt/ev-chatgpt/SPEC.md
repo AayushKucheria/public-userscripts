@@ -1,6 +1,6 @@
 # ChatGPT Side Threads (ev-chatgpt)
 
-Status: v0.2.1. Live regression test: `tests/ev-chatgpt.live-chrome.spec.cjs` (signed-in test Chrome, `npm run test:live-chrome -- sites/chatgpt`).
+Status: v0.2.2. See the dated verification notes below.
 
 Select text in a ChatGPT reply → a bubble asks a question → a side panel opens a real ChatGPT chat in an iframe, pre-filled with the passage, the full reply and the question. Threads show as highlights (CSS Custom Highlight API) and reopen on click. Messages can be pinned and jumped back to from the top-right launcher. State lives in `localStorage` (`ct-threads:v1`, `ct-panel-w`), shared by the page and panel frame because both are same-origin.
 
@@ -24,3 +24,9 @@ Verified live (real Chrome, logged-in test account, "Explain Blue Sky" chat, scr
 ## Notes
 
 - `@namespace aayush.world` is kept so an already-installed copy keeps updating in place.
+
+## 2026-12-27, v0.2.2
+
+First [public install](https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/ev-chatgpt.user.js) through GitHub. Added the stable update URL and bumped the version for existing manual installs.
+
+A desktop Chrome fixture exercised the launcher, pin action and persistence. The signed-in side-thread flow and Violentmonkey installation were not rechecked for this release.

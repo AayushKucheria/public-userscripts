@@ -1,13 +1,15 @@
 // ==UserScript==
 // @name         YouTube Subscription Sections
 // @namespace    https://github.com/AayushKucheria/userscripts
-// @version      0.6.0
+// @version      0.6.1
 // @description  Browse your own horizontal Subscription sections, save videos to Watch Later, and dismiss individual uploads.
 // @match        https://www.youtube.com/*
 // @run-at       document-start
 // @inject-into  page
 // @grant        none
 // @noframes
+// @updateURL    https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/subscription-sections.user.js
+// @downloadURL  https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/subscription-sections.user.js
 // ==/UserScript==
 
 (() => {

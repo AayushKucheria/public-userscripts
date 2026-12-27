@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Save to Charaiveti
 // @namespace    https://github.com/AayushKucheria/userscripts
-// @version      0.1.0
+// @version      0.1.1
 // @description  A small floating button on every site: save the page (and any selected text) to Charaiveti's Inbox or Opportunities.
 // @match        *://*/*
 // @exclude      https://tasks.aayush.world/*
@@ -14,6 +14,8 @@
 // @grant        GM_unregisterMenuCommand
 // @grant        GM_openInTab
 // @connect      tasks.aayush.world
+// @updateURL    https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/save-to-charaiveti.user.js
+// @downloadURL  https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/save-to-charaiveti.user.js
 // ==/UserScript==
 
 (() => {

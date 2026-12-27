@@ -11,7 +11,7 @@ npm run test:browser -- sites/twitter
 
 These checks do not verify X's live router, current endpoint names, or installation and execution through a userscript manager. The browser fixture injects the script after navigation.
 
-To install X Places 0.7, copy `sites/twitter/userscript.js` into Violentmonkey, save, and reload X. Open Places and click Fetch on a list. The overlay should remain visible and the snapshot should fill. Load more scrolls the native timeline once and appends the captured page. A 15-second timeout never retries automatically. Fetching is disabled if the logged-in numeric account ID cannot be read from X's `twid` cookie.
+To install X Places 0.7.1, [open the public release](https://raw.githubusercontent.com/AayushKucheria/public-userscripts/main/scripts/x-places.user.js), confirm in Violentmonkey, and reload X. Open Places and click Fetch on a list. The overlay should remain visible and the snapshot should fill. Load more scrolls the native timeline once and appends the captured page. A 15-second timeout never retries automatically. Fetching is disabled if the logged-in numeric account ID cannot be read from X's `twid` cookie.
 
 Opening the board should originate no timeline requests. X may independently request timelines while its app is running; compare initiators and action timing. A transaction header alone does not establish request provenance.
 
